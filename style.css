@@ -1,0 +1,10 @@
+/* Estilos personalizados (style.css) */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6;
+}
+
+/* Classe para esconder elementos (usada pelo JS) */
+.hidden {
+    display: none;
+}

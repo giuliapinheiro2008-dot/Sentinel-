@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel - Sistema de Emergência</title>
+    <!-- Carregando Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importando o arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-gray-800">
+
+    <!-- Tela Inicial: Apresentação e Escolha de Usuário -->
+    <main id="home-screen" class="container mx-auto px-4 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-blue-900 mb-3 flex items-center justify-center space-x-3">
+                <!-- Ícones removidos conforme solicitado -->
+                <span>Sentinel</span>
+            </h1>
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">
+                Sistema de Emergência e Notificação em Tempo Real para Acidentes nas Estradas
+            </h2>
+            <p class="max-w-3xl mx-auto text-gray-600">
+                O Sentinel é um sistema desenvolvido para detecção, notificação e acompanhamento de acidentes em tempo real, oferecendo segurança adicional para motoristas, gerentes de frotas e serviços de emergência. Nosso objetivo é reduzir o tempo de resposta em situações críticas, garantindo suporte rápido e eficiente quando cada segundo importa.
+            </p>
+        </header>
+
+        <!-- Seção 2: Tipo de Usuário (4 Cards) -->
+        <section class="text-center">
+            <h3 class="text-xl font-semibold mb-6">Escolha seu tipo de acesso:</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <!-- Card Motorista -->
+                <div id="btn-reg-motorista" class="user-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow cursor-pointer border-t-4 border-blue-600" data-user-type="motorista">
+                    <!-- Ícone Removido -->
+                    <h4 class="text-xl font-bold mb-2">Motorista</h4>
+                    <p class="text-gray-600">Acesse seu painel, gerencie alertas e seus contatos.</p>
+                </div>
+                <!-- Card Contato de Confiança -->
+                <div id="btn-reg-contato" class="user-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow cursor-pointer border-t-4 border-green-600" data-user-type="contato">
+                    <!-- Ícone Removido -->
+                    <h4 class="text-xl font-bold mb-2">Contato de Confiança</h4>
+                    <p class="text-gray-600">Receba alertas e acompanhe um motorista.</p>
+                </div>
+                <!-- Card Gerente de Frotas -->
+                <div id="btn-reg-gerente" class="user-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow cursor-pointer border-t-4 border-purple-600" data-user-type="gerente">
+                    <!-- Ícone Removido -->
+                    <h4 class="text-xl font-bold mb-2">Gerente de Frotas</h4>
+                    <p class="text-gray-600">Monitore sua frota e gerencie ocorrências.</p>
+                </div>
+                <!-- Card Serviços de Emergência -->
+                <div id="btn-reg-emergencia" class="user-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow cursor-pointer border-t-4 border-red-600" data-user-type="emergencia">
+                    <!-- Ícone Removido -->
+                    <h4 class="text-xl font-bold mb-2">Serviços de Emergência</h4>
+                    <p class="text-gray-600">Acesse alertas graves e atenda ocorrências.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Seção 3: Telas de Cadastro (Modais Ocultos) -->
+    <div id="registration-modals" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-40">
+        
+        <!-- Formulário Motorista -->
+        <div id="form-motorista" class="registration-form hidden bg-white w-full max-w-lg p-6 rounded-lg shadow-xl relative max-h-[90vh] overflow-y-auto">
+            <!-- Botão X (Regra 4) -->
+            <button class="btn-close-modal absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <span class="text-2xl font-bold">&times;</span>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-blue-900">Cadastro de Motorista</h3>
+            <!-- Campos gerais -->
+            <input type="text" placeholder="Nome completo" class="w-full p-3 border rounded mb-4" required>
+            <input type="tel" placeholder="Telefone" class="w-full p-3 border rounded mb-4" required>
+            <input type="text" placeholder="Endereço" class="w-full p-3 border rounded mb-4" required>
+            <input type="email" placeholder="E-mail (opcional)" class="w-full p-3 border rounded mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Foto</label>
+            <input type="file" class="w-full p-3 border rounded mb-4">
+            <!-- Campos extras motorista -->
+            <input type="text" placeholder="CPF" class="w-full p-3 border rounded mb-4" required>
+            <input type="text" placeholder="Veículo (Ex: Fiat Uno)" class="w-full p-3 border rounded mb-4" required>
+            <input type="text" placeholder="Placa (Ex: ABC-1234)" class="w-full p-3 border rounded mb-4" required>
+            <!-- Opção Contato de Confiança -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Deseja cadastrar um contato de confiança?</label>
+                <input type="radio" name="add_contact" id="contact_yes" value="yes"> <label for="contact_yes">Sim</label>
+                <input type="radio" name="add_contact" id="contact_no" value="no" checked> <label for="contact_no">Não</label>
+            </div>
+            <!-- Simulação de geração de código -->
+            <div id="driver-code-info" class="hidden bg-gray-100 p-3 rounded mb-4">
+                <p>O cadastro do Contato de Confiança foi aberto.</p>
+                <p>Seu código de motorista é: <strong class="text-blue-700">MTR-12345</strong></p>
+                <small>(Informe este código ao seu contato)</small>
+            </div>
+            
+            <button class="btn-submit-registration w-full bg-blue-600 text-white p-3 rounded-lg font-semibold hover:bg-blue-700" data-user-type="motorista">Cadastrar e Acessar</button>
+            <!-- // Ponto onde um backend Python fará autenticação real e armazenamento de dados -->
+        </div>
+
+        <!-- Formulário Contato de Confiança -->
+        <div id="form-contato" class="registration-form hidden bg-white w-full max-w-lg p-6 rounded-lg shadow-xl relative max-h-[90vh] overflow-y-auto">
+            <button class="btn-close-modal absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <span class="text-2xl font-bold">&times;</span>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-green-900">Cadastro de Contato de Confiança</h3>
+            <input type="text" placeholder="Nome completo" class="w-full p-3 border rounded mb-4" required>
+            <input type="tel" placeholder="Telefone" class="w-full p-3 border rounded mb-4" required>
+            <input type="email" placeholder="E-mail (opcional)" class="w-full p-3 border rounded mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Foto</label>
+            <input type="file" class="w-full p-3 border rounded mb-4">
+            
+            <div class="bg-gray-100 p-4 rounded mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Código do Motorista</label>
+                <input type="text" placeholder="Insira o código fornecido pelo motorista" class="w-full p-3 border rounded mb-2">
+                <button class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">VINCULAR</button>
+                <!-- // Python/Backend validará o código do motorista no banco de dados -->
+            </div>
+            
+            <div class="bg-blue-50 p-4 rounded mb-4">
+                 <label class="block text-sm font-medium text-gray-700 mb-2">Crie um código de segurança (senha) para receber alertas</label>
+                <input type="password" placeholder="Crie sua senha de acesso" class="w-full p-3 border rounded mb-2" required>
+                <button class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">ATIVAR ALERTAS</button>
+            </div>
+
+            <button class="btn-submit-registration w-full bg-gray-500 text-white p-3 rounded-lg font-semibold hover:bg-gray-600" data-user-type="contato">Acessar Painel (com código)</button>
+        </div>
+
+        <!-- Formulário Gerente de Frotas -->
+        <div id="form-gerente" class="registration-form hidden bg-white w-full max-w-lg p-6 rounded-lg shadow-xl relative max-h-[90vh] overflow-y-auto">
+            <button class="btn-close-modal absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <span class="text-2xl font-bold">&times;</span>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-purple-900">Cadastro de Gerente de Frotas</h3>
+            <input type="text" placeholder="Nome completo (Gerente)" class="w-full p-3 border rounded mb-4" required>
+            <input type="tel" placeholder="Telefone" class="w-full p-3 border rounded mb-4" required>
+            <input type="text" placeholder="Endereço (Empresa)" class="w-full p-3 border rounded mb-4" required>
+            <input type="email" placeholder="E-mail (opcional)" class="w-full p-3 border rounded mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Foto (Gerente)</label>
+            <input type="file" class="w-full p-3 border rounded mb-4">
+            
+            <hr class="my-4">
+            
+            <input type="text" placeholder="Nome da empresa" class="w-full p-3 border rounded mb-4" required>
+            <input type="number" placeholder="Quantidade de veículos" class="w-full p-3 border rounded mb-4" required>
+            
+            <h4 class="text-lg font-semibold mt-4 mb-2">Cadastro de Veículos da Frota</h4>
+            <div class="bg-gray-100 p-4 rounded mb-4">
+                <input type="text" placeholder="Nome do motorista" class="w-full p-3 border rounded mb-2" required>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Foto (Motorista - obrigatória)</label>
+                <input type="file" class="w-full p-3 border rounded mb-2" required>
+                <input type="text" placeholder="Veículo" class="w-full p-3 border rounded mb-2" required>
+                <input type="text" placeholder="Placa" class="w-full p-3 border rounded mb-2" required>
+                <button class="w-full bg-gray-600 text-white p-2 rounded hover:bg-gray-700 mt-2">Adicionar Veículo</button>
+            </div>
+            
+            <button class="btn-submit-registration w-full bg-purple-600 text-white p-3 rounded-lg font-semibold hover:bg-purple-700" data-user-type="gerente">Cadastrar e Acessar</button>
+            <!-- // Backend Python processará o cadastro da frota e associará veículos ao gerente -->
+        </div>
+
+        <!-- Formulário Serviços de Emergência -->
+        <div id="form-emergencia" class="registration-form hidden bg-white w-full max-w-lg p-6 rounded-lg shadow-xl relative max-h-[90vh] overflow-y-auto">
+            <button class="btn-close-modal absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <span class="text-2xl font-bold">&times;</span>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-red-900">Cadastro de Serviços de Emergência</h3>
+            <p class="text-sm text-gray-600 mb-4">Este cadastro é simplificado para acesso rápido a alertas.</p>
+            <input type="text" placeholder="Nome da instituição" class="w-full p-3 border rounded mb-4" required>
+            <input type="text" placeholder="Nome do responsável" class="w-full p-3 border rounded mb-4" required>
+            <input type="tel" placeholder="Telefone (opcional)" class="w-full p-3 border rounded mb-4">
+            <input type="email" placeholder="E-mail (opcional)" class="w-full p-3 border rounded mb-4">
+            <input type="text" placeholder="Endereço (Base/Sede)" class="w-full p-3 border rounded mb-4" required>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Foto (Logo/Identificação - opcional)</label>
+            <input type="file" class="w-full p-3 border rounded mb-4">
+            
+            <!-- (Regra 3) SEM CPF, SEM FOTO OBRIGATÓRIA, SEM CÓDIGO DE VALIDAÇÃO -->
+            
+            <button class="btn-submit-registration w-full bg-red-600 text-white p-3 rounded-lg font-semibold hover:bg-red-700" data-user-type="emergencia">Cadastrar e Acessar Painel</button>
+            <!-- // Python/Backend fará um registro simplificado, talvez com validação manual posterior -->
+        </div>
+
+    </div>
+
+    <!-- Seção 5: Painel Principal (Oculto) -->
+    <div id="dashboard-screen" class="hidden flex h-screen bg-gray-100">
+        
+        <!-- Regra 7: Menu Lateral -->
+        <aside class="w-64 bg-blue-900 text-white flex flex-col p-4">
+            <h2 class="text-2xl font-bold mb-6">Sentinel</h2>
+            <nav class="flex-1">
+                <a href="#" class="btn-nav-panel block p-3 rounded hover:bg-blue-800 mb-2" data-panel="inicio">
+                    <!-- Ícone Removido -->
+                    Início
+                </a>
+                <a href="#" class="btn-nav-panel block p-3 rounded hover:bg-blue-800 mb-2" data-panel="painel">
+                    <!-- Ícone Removido -->
+                    Painel
+                </a>
+                <!-- Regra 8: Aba Contato -->
+                <a href="#" class="btn-nav-panel block p-3 rounded hover:bg-blue-800 mb-2" data-panel="contato">
+                    <!-- Ícone Removido -->
+                    Contato
+                </a>
+                <a href="#" class="btn-nav-panel block p-3 rounded hover:bg-blue-800 mb-2" data-panel="ajuda">
+                    <!-- Ícone Removido -->
+                    Ajuda
+                </a>
+            </nav>
+            <!-- Conta do Usuário -->
+            <div class="border-t border-blue-700 pt-4">
+                <a href="#" id="btn-open-account" class="block p-3 rounded hover:bg-blue-800">
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/40x40/E2E8F0/A0AEC0?text=Usu%C3%A1rio" alt="Foto usuário" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <span class="font-semibold" id="user-name-display">Usuário</span>
+                            <span class="block text-sm text-blue-300" id="user-type-display">Tipo</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Botão SAIR -->
+                <button id="btn-logout" class="w-full mt-4 p-2 bg-red-600 text-white rounded font-semibold hover:bg-red-700 flex items-center justify-center">
+                    <!-- Ícone Removido -->
+                    SAIR
+                </button>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal do Painel -->
+        <div class="flex-1 p-6 lg:p-10 overflow-y-auto">
+
+            <!-- Painel: Início (Boas-vindas) -->
+            <div id="panel-inicio" class="dashboard-panel">
+                <h1 class="text-3xl font-bold mb-4">Bem-vindo ao Sentinel</h1>
+                <p>Use o menu ao lado para navegar pelo seu painel.</p>
+            </div>
+            
+            <!-- Painel: Contato (Regra 8) -->
+            <div id="panel-contato" class="dashboard-panel hidden">
+                <h1 class="text-3xl font-bold mb-4">Contato</h1>
+                <p class="text-lg">Para suporte, dúvidas ou sugestões, entre em contato conosco:</p>
+                <p class="text-lg font-semibold mt-4">📧 sentinel.ba.br@gmail.com</p>
+            </div>
+            
+            <!-- Painel: Ajuda -->
+            <div id="panel-ajuda" class="dashboard-panel hidden">
+                <h1 class="text-3xl font-bold mb-4">Ajuda</h1>
+                <p>Em breve, esta seção conterá perguntas frequentes e tutoriais.</p>
+            </div>
+
+            <!-- Painel Principal (Dashboard) -->
+            <div id="panel-painel" class="dashboard-panel hidden">
+                <!-- Conteúdo específico de cada usuário será injetado aqui pelo JS -->
+                
+                <!-- Painel MOTORISTA (Regra 5) -->
+                <div id="dashboard-motorista" class="user-dashboard hidden">
+                    <h1 class="text-3xl font-bold mb-6">Painel do Motorista</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Alertas Recentes -->
+                        <div class="md:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold mb-4">Alertas Recentes</h2>
+                            <!-- Aqui futuramente será implementada η API em Python que processa ocorrências -->
+                            <ul>
+                                <li class="border-b py-3 flex justify-between items-center">
+                                    <div>
+                                        <span class="font-semibold text-red-600">Alerta Grave</span>
+                                        <span class="block text-sm text-gray-500">2 dias atrás - BR-101, Km 50</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-green-600">Resolvido</span>
+                                </li>
+                                <li class="border-b py-3 flex justify-between items-center">
+                                    <div>
+                                        <span class="font-semibold text-yellow-600">Alerta Moderado</span>
+                                        <span class="block text-sm text-gray-500">1 semana atrás - Av. Paralela</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-green-600">Resolvido</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Status e Localização -->
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold mb-4">Status</h2>
+                            <p class="text-lg text-green-600 font-bold mb-4">Sistema Ativo</p>
+                            <h3 class="text-lg font-semibold mb-2">Localização Atual</h3>
+                            <div class="bg-gray-200 h-40 rounded-lg mb-2 flex items-center justify-center text-gray-500">
+                                (Simulação de Mapa)
+                            </div>
+                            <!-- Regra 6: Coordenadas + Link GPS -->
+                            <p class="text-sm">Coordenadas: -12.971, -38.510</p>
+                            <a href="https://maps.google.com/?q=-12.971,-38.510" target="_blank" class="text-blue-600 hover:underline text-sm">
+                                Abrir no GPS
+                            </a>
+                            <!-- Mapa será alimentado por um endpoint Python com dados reais de GPS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel GERENTE DE FROTAS (Regra 5) -->
+                <div id="dashboard-gerente" class="user-dashboard hidden">
+                    <h1 class="text-3xl font-bold mb-6">Painel do Gerente de Frotas</h1>
+                    <div class="mb-6 bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-semibold mb-2">Alertas nos últimos 7 dias</h2>
+                        <p class="text-4xl font-bold text-blue-900">5</p>
+                        <!-- Cards de Alerta Clicáveis -->
+                        <div class="flex space-x-4 mt-4">
+                            <button class="btn-open-alert-modal flex-1 bg-red-100 text-red-800 p-4 rounded-lg shadow hover:bg-red-200" data-alert-type="grave">
+                                <span class="block text-2xl font-bold">2</span>
+                                <span class="font-semibold">Grave</span>
+                            </button>
+                            <button class="btn-open-alert-modal flex-1 bg-yellow-100 text-yellow-800 p-4 rounded-lg shadow hover:bg-yellow-200" data-alert-type="moderado">
+                                <span class="block text-2xl font-bold">1</span>
+                                <span class="font-semibold">Moderado</span>
+                            </button>
+                            <button class="btn-open-alert-modal flex-1 bg-green-100 text-green-800 p-4 rounded-lg shadow hover:bg-green-200" data-alert-type="leve">
+                                <span class="block text-2xl font-bold">2</span>
+                                <span class="font-semibold">Leve</span>
+                            </button>
+                            <!-- // Python poderá armazenar alertas em banco de dados e fornecer estatísticas -->
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-semibold mb-4">Lista de Frotas</h2>
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b text-left">
+                                    <th class="py-2">Foto</th>
+                                    <th class="py-2">Motorista</th>
+                                    <th class="py-2">Veículo</th>
+                                    <th class="py-2">Placa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="py-3"><img src="https://placehold.co/40x40/E2E8F0/A0AEC0?text=Motorista" alt="Foto" class="w-10 h-10 rounded-full"></td>
+                                    <td class="py-3">Carlos Silva</td>
+                                    <td class="py-3">Caminhão Volvo</td>
+                                    <td class="py-3">DEF-5678</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3"><img src="https://placehold.co/40x40/E2E8F0/A0AEC0?text=Motorista" alt="Foto" class="w-10 h-10 rounded-full"></td>
+                                    <td class="py-3">Ana Souza</td>
+                                    <td class="py-3">Fiat Fiorino</td>
+                                    <td class="py-3">GHI-9012</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Painel SERVIÇOS DE EMERGÊNCIA (Regra 5) -->
+                <div id="dashboard-emergencia" class="user-dashboard hidden">
+                    <h1 class="text-3xl font-bold mb-6">Painel de Serviços de Emergência</h1>
+                    <div class="mb-6 bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-semibold mb-2">Alertas nos últimos 7 dias</h2>
+                        <p class="text-4xl font-bold text-red-700">12</p>
+                        <!-- Cards de Alerta Clicáveis -->
+                        <div class="flex space-x-4 mt-4">
+                            <button class="btn-open-alert-modal flex-1 bg-red-100 text-red-800 p-4 rounded-lg shadow hover:bg-red-200" data-alert-type="grave">
+                                <span class="block text-2xl font-bold">8</span>
+                                <span class="font-semibold">Grave</span>
+                            </button>
+                            <button class="btn-open-alert-modal flex-1 bg-yellow-100 text-yellow-800 p-4 rounded-lg shadow hover:bg-yellow-200" data-alert-type="moderado">
+                                <span class="block text-2xl font-bold">3</span>
+                                <span class="font-semibold">Moderado</span>
+                            </button>
+                            <button class="btn-open-alert-modal flex-1 bg-green-100 text-green-800 p-4 rounded-lg shadow hover:bg-green-200" data-alert-type="leve">
+                                <span class="block text-2xl font-bold">1</span>
+                                <span class="font-semibold">Leve</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">Clique em um nível de alerta para ver ocorrências ativas.</p>
+                    <!-- (Regra 5) Eles não veem lista de frota ou infos de conta detalhadas -->
+                </div>
+
+                <!-- Painel CONTATO DE CONFIANÇA (Regra 5) -->
+                <div id="dashboard-contato" class="user-dashboard hidden">
+                    <h1 class="text-3xl font-bold mb-6">Painel do Contato</h1>
+                    <!-- Acesso com código (Simulação) -->
+                    <div id="contato-login" class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Código do Motorista ou Código de Segurança</label>
+                        <input type="text" placeholder="Insira o código para acessar" class="w-full p-3 border rounded mb-4">
+                        <button id="btn-contato-login" class="w-full bg-green-600 text-white p-3 rounded font-semibold hover:bg-green-700">Acessar Alertas</button>
+                    </div>
+                    
+                    <!-- Painel de Alerta (Após login simulado) -->
+                    <div id="contato-alert-panel" class="hidden mt-6 bg-red-50 border-l-4 border-red-500 p-6 rounded-lg shadow-md">
+                        <h2 class="text-2xl font-bold text-red-700 mb-4">ALERTA DE ACIDENTE!</h2>
+                        <div class="flex items-center mb-4">
+                            <img src="https://placehold.co/60x60/E2E8F0/A0AEC0?text=Motorista" alt="Foto Motorista" class="w-16 h-16 rounded-full mr-4">
+                            <div>
+                                <p class="font-semibold">Carlos Silva</p>
+                                <p class="text-gray-700">Veículo: Caminhão Volvo</p>
+                                <p class="text-gray-700">Placa: DEF-5678</p>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Localização do Acidente</h3>
+                        <div class="bg-gray-200 h-48 rounded-lg mb-2 flex items-center justify-center text-gray-500">
+                            (Simulação de Mapa)
+                        </div>
+                        <p class="text-sm">Coordenadas: -12.985, -38.520</p>
+                        <a href="https://maps.google.com/?q=-12.985,-38.520" target="_blank" class="text-blue-600 hover:underline text-sm">
+                            Abrir no GPS
+                        </a>
+                        <!-- (Regra 5) Não vê infos pessoais, histórico, frota, etc. -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Painel Lateral: Conta do Usuário (Regra 4 & 7) -->
+        <div id="account-panel" class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-xl z-50 p-6 overflow-y-auto transform translate-x-full transition-transform duration-300">
+            <!-- Botão X (Regra 4) -->
+            <button class="btn-close-account absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <span class="text-2xl font-bold">&times;</span>
+            </button>
+            <h2 class="text-2xl font-bold mb-6">Conta do Usuário</h2>
+            
+            <div class="text-center mb-6">
+                <img src="https://placehold.co/100x100/E2E8F0/A0AEC0?text=Usu%C3%A1rio" alt="Foto" class="w-24 h-24 rounded-full mx-auto mb-4">
+                <h3 class="text-xl font-semibold">Nome do Usuário</h3>
+                <p class="text-gray-600" id="account-user-type">Motorista</p>
+            </div>
+
+            <!-- Informações Pessoais (com modo de edição) -->
+            <form id="account-form">
+                <fieldset id="account-fieldset" disabled>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                    <input type="text" value="Nome do Usuário" class="w-full p-2 border rounded mb-3 bg-gray-100">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                    <input type="tel" value="(71) 99999-9999" class="w-full p-2 border rounded mb-3 bg-gray-100">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Endereço</label>
+                    <input type="text" value="Rua das Flores, 123" class="w-full p-2 border rounded mb-3 bg-gray-100">
+                    
+                    <!-- Aba Veículo (Apenas Motorista) (Regra 5) -->
+                    <div id="account-vehicle-info" class="hidden">
+                        <hr class="my-4">
+                        <h4 class="text-lg font-semibold mb-2">Veículo</h4>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Veículo</label>
+                        <input type="text" value="Caminhão Volvo" class="w-full p-2 border rounded mb-3 bg-gray-100">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Placa</label>
+                        <input type="text" value="DEF-5678" class="w-full p-2 border rounded mb-3 bg-gray-100">
+                    </div>
+                </fieldset>
+                
+                <button type="button" id="btn-edit-account" class="w-full mt-4 p-2 bg-blue-600 text-white rounded hover:bg-blue-700">Alterar Informações</button>
+                <button type="button" id="btn-save-account" class="hidden w-full mt-4 p-2 bg-green-600 text-white rounded hover:bg-green-700">Salvar Alterações</button>
+            </form>
+
+            <!-- Histórico e Códigos (Motorista e Gerente) -->
+            <div id="account-history-section" class="mt-6 pt-6 border-t">
+                <h4 class="text-lg font-semibold mb-2">Histórico</h4>
+                <select class="w-full p-2 border rounded mb-4">
+                    <option>Histórico Semanal</option>
+                    <option>Histórico Mensal</option>
+                </select>
+                <!-- // Python/Backend buscaria o histórico do usuário -->
+                <ul class="text-sm text-gray-600">
+                    <li>Alerta Leve - 01/11/2025</li>
+                    <li>Alerta Grave - 25/10/2025</li>
+                </ul>
+                
+                <h4 class="text-lg font-semibold mt-6 mb-2">Códigos Antigos (Contatos)</h4>
+                <ul class="text-sm text-gray-600">
+                    <li>MTR-12345 (Ativo)</li>
+                    <li>MTR-09876 (Expirado)</li>
+                </ul>
+            </div>
+            
+            <!-- Botão SAIR (duplicado para visibilidade) -->
+            <button id="btn-logout-panel" class="w-full mt-8 p-2 bg-red-600 text-white rounded font-semibold hover:bg-red-700">
+                SAIR
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Modal de Detalhes do Alerta (Regra 4 & 5) -->
+    <div id="alert-detail-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md p-6 rounded-lg shadow-xl relative">
+            <!-- Botão X (Regra 4) -->
+            <button class="btn-close-alert-modal absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <span class="text-2xl font-bold">&times;</span>
+            </button>
+            <h3 class="text-2xl font-bold mb-4 text-red-700" id="alert-modal-title">Alerta Grave</h3>
+            
+            <div class="flex items-center mb-4">
+                <img src="https://placehold.co/60x60/E2E8F0/A0AEC0?text=Motorista" alt="Foto Motorista" class="w-16 h-16 rounded-full mr-4">
+                <div>
+                    <p class="font-semibold">Carlos Silva</p>
+                    <p class="text-gray-700">Veículo: Caminhão Volvo</p>
+                    <p class="text-gray-700">Placa: DEF-5678</p>
+                </div>
+            </div>
+
+            <p class="mb-2"><strong>Acionamento:</strong> <span class="font-normal" id="alert-trigger-type">Automático (Detecção de Colisão)</span></p>
+            
+            <h4 class="text-lg font-semibold mb-2">Localização</h4>
+            <div class="bg-gray-200 h-40 rounded-lg mb-2 flex items-center justify-center text-gray-500">
+                (Simulação de Mapa)
+            </div>
+            <p class="text-sm">Coordenadas: -12.985, -38.520</p>
+            <a href="https://maps.google.com/?q=-12.985,-38.520" target="_blank" class="text-blue-600 hover:underline text-sm">
+                Abrir no GPS
+            </a>
+            <!-- // Endpoint Python forneceria dados de GPS e tipo de acionamento -->
+        </div>
+    </div>
+    
+    <!-- Importando o arquivo JavaScript externo -->
+    <!-- 'defer' garante que o script só execute após o HTML ser analisado -->
+    <script src="script.js" type="module" defer></script>
+
+</body>
+</html>
